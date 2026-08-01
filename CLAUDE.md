@@ -54,7 +54,6 @@ Original problem statement, from the top-of-file comment in `ShoppingChallenge.c
   - TDD: added `Calculate_NullCategoryItem_FallsBackToFullPrice`, `Calculate_EmptyCategoryItem_ContributesNothing`, and `Calculate_MixedCart_MissingCategoryItemsDontAbortOtherItems` to `GroceryStoreCheckoutCalculatorCharacterizationTests.cs`, replacing the old comments explaining why null/empty were *not* characterized. Confirmed red (all three failed with `ArgumentException`) before implementing.
   - No logging added — none exists in this console app.
   - 46/46 tests pass; `dotnet run` output unchanged (`348.90/34.8900/74.5483/67.09347`), since neither demo cart uses a null/empty category.
-  - Full plan on disk: `/home/ray/.claude/plans/i-would-like-to-nested-acorn.md`.
 
 ### Session breaks
 
