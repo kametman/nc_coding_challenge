@@ -45,12 +45,12 @@ Original problem statement, from the top-of-file comment in `ShoppingChallenge.c
   - [x] `PricingStrategyFactory` (empty-string AND `null` → `ArgumentException`)
   - [x] `GroceryStoreCheckoutCalculator` rewritten to delegate (tested with fakes via extracted `IPricingStrategyFactory`)
     - Consolidated with most of Phase 3 below: `Calculate`'s body was replaced and the dead conditional chain deleted directly in this step (not deferred), then immediately verified against the unchanged Phase 1 characterization tests as a parity check. One characterization test (`Calculate_NullCategory_FallsBackToFullPrice`) was removed as obsolete, since it pinned the old null-category fallback that Phase 2's `PricingStrategyFactory` step intentionally changed.
-- [ ] **Phase 3 — Wire together & verify parity**: ~~replace `Calculate`'s body~~; ~~re-run Phase 1 characterization tests unchanged (must pass)~~; ~~delete dead conditional chain~~ (all done above in Phase 2's last item); split ported file into `CartItem.cs`/`Program.cs`/`GroceryStoreCheckoutCalculator.cs`; manual `dotnet run` output comparison (already spot-checked after delegation rewrite — output unchanged: `348.90/34.8900/74.5483/67.09347`; re-verify after the final file split).
+- [x] **Phase 3 — Wire together & verify parity**: ~~replace `Calculate`'s body~~; ~~re-run Phase 1 characterization tests unchanged (must pass)~~; ~~delete dead conditional chain~~ (all done in Phase 2's last item); `ShoppingChallenge.cs` split into `CartItem.cs` / `Program.cs` (retains the original top-of-file problem-statement comment) / `GroceryStoreCheckoutCalculator.cs`; 43/43 tests still pass; manual `dotnet run` output confirmed unchanged: `348.90/34.8900/74.5483/67.09347`.
 - [x] **Ad hoc — Reorganize into `PricingStrategies/` folders**: all strategy/factory/interface files (main project) and their test files (test project) moved into a `PricingStrategies/` subfolder in each project; namespaces updated to `CodingChallenge.Shopping.PricingStrategies` and `CodingChallenge.Shopping.Tests.PricingStrategies` respectively. `ShoppingChallenge.cs` and `GroceryStoreCheckoutCalculatorDelegationTests.cs` stay at project root (not strategy code) with a `using` added for the new namespace.
 
 ### Session breaks
 
-Paused after the `PricingStrategies/` folder reorg (43/43 tests passing, console output unchanged). Resume at Phase 3's remaining item: splitting `ShoppingChallenge.cs` into `CartItem.cs`/`Program.cs`/`GroceryStoreCheckoutCalculator.cs`.
+All phases complete as of the `ShoppingChallenge.cs` file split. 43/43 tests passing, `dotnet run` output unchanged from the pre-refactor baseline. Nothing queued — refactor is done pending final review / PR.
 
 ## Verification commands
 
