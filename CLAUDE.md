@@ -1,6 +1,6 @@
 # ShoppingChallenge Refactor Tracker
 
-Branch: `feature/shopping-challenge-refactor` (merged via PR #1). Phase 4 below is being done on `bug/handle-missing-category-exception`, off `master`.
+Branch: `feature/shopping-challenge-refactor` (merged via PR #1). Phase 4 was done on `bug/handle-missing-category-exception` (merged via PR #2). The pre-submission cleanup below is being done on `bug/cleanup-redundant-usings-and-food-test`, off `master`.
 
 ## Exercise
 
@@ -54,10 +54,13 @@ Original problem statement, from the top-of-file comment in `ShoppingChallenge.c
   - TDD: added `Calculate_NullCategoryItem_FallsBackToFullPrice`, `Calculate_EmptyCategoryItem_ContributesNothing`, and `Calculate_MixedCart_MissingCategoryItemsDontAbortOtherItems` to `GroceryStoreCheckoutCalculatorCharacterizationTests.cs`, replacing the old comments explaining why null/empty were *not* characterized. Confirmed red (all three failed with `ArgumentException`) before implementing.
   - No logging added — none exists in this console app.
   - 46/46 tests pass; `dotnet run` output unchanged (`348.90/34.8900/74.5483/67.09347`), since neither demo cart uses a null/empty category.
+- [x] **Ad hoc — Pre-submission cleanup**: reviewed the repo for polish before handing off to the interviewer; scoped down to two low-risk items (README updates, `.gitignore` merge-conflict markers, and centralizing the `"Christmas"`/`"Food"` string literals were all considered and explicitly declined as out of scope):
+  - Removed the redundant `using CodingChallenge.Shopping;` statement from 7 files where it was already covered by the enclosing namespace (`ChristmasPricingStrategy.cs`, `DefaultPricingStrategy.cs`, `FoodPricingStrategy.cs`, `IPricingStrategy.cs`, and their three test counterparts under `PricingStrategies/`).
+  - Closed a test-coverage asymmetry: a lowercase-`"christmas"` case-sensitivity test existed at both the factory level (`PricingStrategyFactoryTests`) and the calculator level (`GroceryStoreCheckoutCalculatorCharacterizationTests`), but neither had a lowercase-`"food"` counterpart. Added `GetStrategy_LowercaseFood_ReturnsDefaultPricingStrategy` and a matching `Calculate`-level test mirroring the existing lowercase-christmas ones.
 
 ### Session breaks
 
-Phases 0–4 complete (46/46 tests passing, `dotnet run` output unchanged from the pre-refactor baseline). Not yet committed — awaiting review before commit.
+Phases 0–4 and the pre-submission cleanup above are complete and implemented. Not yet committed — awaiting review before commit.
 
 ## Verification commands
 

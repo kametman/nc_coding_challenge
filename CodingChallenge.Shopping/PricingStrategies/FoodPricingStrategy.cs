@@ -1,5 +1,4 @@
 using System;
-using CodingChallenge.Shopping;
 
 namespace CodingChallenge.Shopping.PricingStrategies
 {
