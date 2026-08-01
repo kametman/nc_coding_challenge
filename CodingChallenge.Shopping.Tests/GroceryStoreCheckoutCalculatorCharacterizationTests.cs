@@ -8,11 +8,11 @@ namespace CodingChallenge.Shopping.Tests
     // to delegate to pricing strategies -- that's the proof the refactor is
     // behavior-preserving for everything except the two documented, intentional changes.
     //
-    // Exceptions: the empty-category ("") and null-category cases are intentionally NOT
-    // characterized here. The original code silently no-oped for "" (see its own "oh no!
-    // this should not happen!" comment) and fell back to full price for null; the refactor
-    // deliberately changes both to throw ArgumentException, so those behavior changes are
-    // tested against PricingStrategyFactory instead of pinned here.
+    // Empty-category ("") and null-category items: PricingStrategyFactory.GetStrategy still
+    // throws ArgumentException for both (see PricingStrategyFactoryTests), but Calculate now
+    // catches that per-item and restores the original's differentiated fallback -- "" silently
+    // contributes nothing (per the original's own "oh no! this should not happen!" comment),
+    // null contributes full price, same as any unrecognized category. See the tests below.
     public class GroceryStoreCheckoutCalculatorCharacterizationTests
     {
         private static List<CartItem> ChristmasCart() => new List<CartItem>
@@ -190,10 +190,43 @@ namespace CodingChallenge.Shopping.Tests
             Assert.Equal(30m, total);
         }
 
-        // Null-category is likewise NOT characterized (pinned) here. The original silently
-        // fell back to full price for null, same as for any unrecognized category. That was
-        // judged an oversight alongside the "" case, so PricingStrategyFactory now throws
-        // ArgumentException for null too -- see PricingStrategyFactoryTests.
+        [Fact]
+        public void Calculate_NullCategoryItem_FallsBackToFullPrice()
+        {
+            var calculator = new GroceryStoreCheckoutCalculator();
+            var cart = new List<CartItem> { new CartItem { Category = null, Price = 10m, Quantity = 3 } };
+
+            var total = calculator.Calculate(cart, new DateTime(2020, 12, 30));
+
+            Assert.Equal(30m, total);
+        }
+
+        [Fact]
+        public void Calculate_EmptyCategoryItem_ContributesNothing()
+        {
+            var calculator = new GroceryStoreCheckoutCalculator();
+            var cart = new List<CartItem> { new CartItem { Category = "", Price = 10m, Quantity = 3 } };
+
+            var total = calculator.Calculate(cart, new DateTime(2020, 12, 30));
+
+            Assert.Equal(0m, total);
+        }
+
+        [Fact]
+        public void Calculate_MixedCart_MissingCategoryItemsDontAbortOtherItems()
+        {
+            var calculator = new GroceryStoreCheckoutCalculator();
+            var cart = new List<CartItem>
+            {
+                new CartItem { Category = "Food", Price = 6.99m, Quantity = 1 },
+                new CartItem { Category = null, Price = 10m, Quantity = 3 },
+                new CartItem { Category = "", Price = 5m, Quantity = 1 }
+            };
+
+            var total = calculator.Calculate(cart, new DateTime(2020, 11, 30));
+
+            Assert.Equal(36.99m, total);
+        }
 
         [Fact]
         public void Calculate_CategoryIsCaseSensitive_LowercaseChristmasIsNotSpecialCased()

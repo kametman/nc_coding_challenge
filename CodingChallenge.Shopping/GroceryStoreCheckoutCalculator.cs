@@ -23,7 +23,18 @@ namespace CodingChallenge.Shopping
 
             foreach (var item in carts)
             {
-                itemTotal += _strategyFactory.GetStrategy(item.Category).CalculatePrice(item, checkOutDate);
+                try
+                {
+                    itemTotal += _strategyFactory.GetStrategy(item.Category).CalculatePrice(item, checkOutDate);
+                }
+                catch (ArgumentException)
+                {
+                    if (item.Category == null)
+                    {
+                        itemTotal += new DefaultPricingStrategy().CalculatePrice(item, checkOutDate);
+                    }
+                    // item.Category == "": no-op, contributes nothing (matches original behavior)
+                }
             }
 
             return itemTotal;
