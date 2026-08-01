@@ -39,8 +39,8 @@ Original problem statement, from the top-of-file comment in `ShoppingChallenge.c
   - [x] Case sensitivity (`"christmas"` lowercase falls to default)
   - Commit: `85606b3` — 17 tests, all green, in `GroceryStoreCheckoutCalculatorCharacterizationTests.cs`
 - [ ] **Phase 2 — Build strategies test-first** (red → green → refactor, one at a time):
-  - [ ] `DefaultPricingStrategy` (+ `IPricingStrategy` interface) — **in progress**
-  - [ ] `FoodPricingStrategy`
+  - [x] `DefaultPricingStrategy` (+ `IPricingStrategy` interface)
+  - [ ] `FoodPricingStrategy` — **in progress**
   - [ ] `ChristmasPricingStrategy`
   - [ ] `PricingStrategyFactory` (incl. empty-string → `ArgumentException` test)
   - [ ] `GroceryStoreCheckoutCalculator` rewritten to delegate (tested with fakes)
@@ -48,7 +48,7 @@ Original problem statement, from the top-of-file comment in `ShoppingChallenge.c
 
 ### Session breaks
 
-Paused after Phase 1 completed (all committed, working tree clean at that point). Resume at Phase 2, starting with `DefaultPricingStrategy`.
+Paused after `DefaultPricingStrategy` completed (red → green, 20/20 tests passing in this project). Resume at `FoodPricingStrategy`.
 
 ## Verification commands
 
