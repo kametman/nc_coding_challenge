@@ -40,15 +40,15 @@ Original problem statement, from the top-of-file comment in `ShoppingChallenge.c
   - Commit: `85606b3` — 17 tests, all green, in `GroceryStoreCheckoutCalculatorCharacterizationTests.cs`
 - [ ] **Phase 2 — Build strategies test-first** (red → green → refactor, one at a time):
   - [x] `DefaultPricingStrategy` (+ `IPricingStrategy` interface)
-  - [ ] `FoodPricingStrategy` — **in progress**
-  - [ ] `ChristmasPricingStrategy`
+  - [x] `FoodPricingStrategy`
+  - [ ] `ChristmasPricingStrategy` — **in progress**
   - [ ] `PricingStrategyFactory` (incl. empty-string → `ArgumentException` test)
   - [ ] `GroceryStoreCheckoutCalculator` rewritten to delegate (tested with fakes)
 - [ ] **Phase 3 — Wire together & verify parity**: replace `Calculate`'s body; re-run Phase 1 characterization tests unchanged (must pass); delete dead conditional chain; split ported file into `CartItem.cs`/`Program.cs`/`GroceryStoreCheckoutCalculator.cs`; manual `dotnet run` output comparison.
 
 ### Session breaks
 
-Paused after `DefaultPricingStrategy` completed (red → green, 20/20 tests passing in this project). Resume at `FoodPricingStrategy`.
+Paused after `FoodPricingStrategy` completed (red → green, 29/29 tests passing in this project). Resume at `ChristmasPricingStrategy`.
 
 ## Verification commands
 
