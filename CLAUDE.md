@@ -1,6 +1,6 @@
 # ShoppingChallenge Refactor Tracker
 
-Branch: `feature/shopping-challenge-refactor`
+Branch: `feature/shopping-challenge-refactor` (merged via PR #1). Phase 4 below is being done on `bug/handle-missing-category-exception`, off `master`.
 
 ## Exercise
 
@@ -48,9 +48,17 @@ Original problem statement, from the top-of-file comment in `ShoppingChallenge.c
 - [x] **Phase 3 — Wire together & verify parity**: ~~replace `Calculate`'s body~~; ~~re-run Phase 1 characterization tests unchanged (must pass)~~; ~~delete dead conditional chain~~ (all done in Phase 2's last item); `ShoppingChallenge.cs` split into `CartItem.cs` / `Program.cs` (retains the original top-of-file problem-statement comment) / `GroceryStoreCheckoutCalculator.cs`; 43/43 tests still pass; manual `dotnet run` output confirmed unchanged: `348.90/34.8900/74.5483/67.09347`.
 - [x] **Ad hoc — Reorganize into `PricingStrategies/` folders**: all strategy/factory/interface files (main project) and their test files (test project) moved into a `PricingStrategies/` subfolder in each project; namespaces updated to `CodingChallenge.Shopping.PricingStrategies` and `CodingChallenge.Shopping.Tests.PricingStrategies` respectively. `ShoppingChallenge.cs` and `GroceryStoreCheckoutCalculatorDelegationTests.cs` stay at project root (not strategy code) with a `using` added for the new namespace.
 
+- [ ] **Phase 4 — Handle missing-category exception in `Calculate` (queued, planned not yet implemented)**: `PricingStrategyFactory.GetStrategy` keeps throwing `ArgumentException` for both `null` and `""` category unchanged (no factory/strategy changes, `PricingStrategyFactoryTests` stays as-is). `GroceryStoreCheckoutCalculator.Calculate` gains a `try`/`catch (ArgumentException)` around the per-item `_strategyFactory.GetStrategy(item.Category).CalculatePrice(...)` call inside the `foreach` loop, so one bad item no longer aborts pricing for the rest of the cart. On catch, the fallback is decided by inspecting `item.Category`, restoring the *original* pre-refactor per-category semantics that Phase 2's blanket "treat null and empty as equally invalid" decision (see the "Behavior change (intentional)" bullet above) had intentionally dropped:
+  - `item.Category == ""` → no-op, contributes nothing to `itemTotal` (matches the original's silent no-op, flagged by its own "oh no! this should not happen!" comment).
+  - `item.Category == null` → contributes full price via `new DefaultPricingStrategy().CalculatePrice(item, checkOutDate)` (i.e. `Price * Quantity`), matching the original's catch-all-`else` fallback. Reuses `DefaultPricingStrategy` rather than duplicating its math since that strategy has no category dependency.
+  - TDD: add `Calculate_NullCategoryItem_FallsBackToFullPrice`, `Calculate_EmptyCategoryItem_ContributesNothing`, and `Calculate_MixedCart_MissingCategoryItemsDontAbortOtherItems` to `GroceryStoreCheckoutCalculatorCharacterizationTests.cs`, replacing the existing comments there that explain why null/empty are *not* characterized (that reasoning no longer holds once `Calculate` has defined behavior for both again).
+  - No logging — no logging infra exists in this console app and none is being introduced for this.
+  - Once implemented, revisit and rewrite the "Behavior change (intentional)" bullet above — the factory-level throw is unchanged, but it's no longer the last word on missing-category behavior since `Calculate` now recovers from it per-item.
+  - Full plan on disk: `/home/ray/.claude/plans/i-would-like-to-nested-acorn.md`.
+
 ### Session breaks
 
-All phases complete as of the `ShoppingChallenge.cs` file split. 43/43 tests passing, `dotnet run` output unchanged from the pre-refactor baseline. Nothing queued — refactor is done pending final review / PR.
+Phases 0–3 complete (43/43 tests passing, `dotnet run` output unchanged from the pre-refactor baseline). Phase 4 above is planned but **not yet implemented** — resume from the plan file to build it test-first.
 
 ## Verification commands
 
