@@ -11,6 +11,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodingChallenge.PirateSpeak
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodingChallenge.PirateSpeak.Tests", "CodingChallenge.PirateSpeak.Tests\CodingChallenge.PirateSpeak.Tests.csproj", "{074DE2BA-916C-40A8-8096-68909F1E839B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodingChallenge.Shopping", "CodingChallenge.Shopping\CodingChallenge.Shopping.csproj", "{F23368A3-EA4D-4833-8A29-2BB23E806D24}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodingChallenge.Shopping.Tests", "CodingChallenge.Shopping.Tests\CodingChallenge.Shopping.Tests.csproj", "{7F6DABF1-8F36-41DC-819C-5F57F9430D1E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +37,14 @@ Global
 		{074DE2BA-916C-40A8-8096-68909F1E839B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{074DE2BA-916C-40A8-8096-68909F1E839B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{074DE2BA-916C-40A8-8096-68909F1E839B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F23368A3-EA4D-4833-8A29-2BB23E806D24}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F23368A3-EA4D-4833-8A29-2BB23E806D24}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F23368A3-EA4D-4833-8A29-2BB23E806D24}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F23368A3-EA4D-4833-8A29-2BB23E806D24}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7F6DABF1-8F36-41DC-819C-5F57F9430D1E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F6DABF1-8F36-41DC-819C-5F57F9430D1E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7F6DABF1-8F36-41DC-819C-5F57F9430D1E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7F6DABF1-8F36-41DC-819C-5F57F9430D1E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
