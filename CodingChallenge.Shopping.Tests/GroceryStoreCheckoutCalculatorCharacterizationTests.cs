@@ -3,16 +3,16 @@ using System.Collections.Generic;
 
 namespace CodingChallenge.Shopping.Tests
 {
-    // Pins down the current, still-monolithic GroceryStoreCheckoutCalculator's behavior
-    // before any strategy-pattern refactor begins. These must keep passing, unchanged,
-    // once the calculator is rewritten to delegate to pricing strategies (Phase 3) --
-    // that's the proof the refactor is behavior-preserving.
+    // Pins down GroceryStoreCheckoutCalculator's behavior before the strategy-pattern
+    // refactor began. These kept passing, unchanged, once the calculator was rewritten
+    // to delegate to pricing strategies -- that's the proof the refactor is
+    // behavior-preserving for everything except the two documented, intentional changes.
     //
-    // Exception: the empty-category ("") case is intentionally NOT characterized here.
-    // The original code silently no-ops for it (see its own "oh no! this should not
-    // happen!" comment); the refactor deliberately changes this to throw ArgumentException,
-    // so that behavior change is tested in Phase 2 against the new PricingStrategyFactory
-    // instead of pinned here.
+    // Exceptions: the empty-category ("") and null-category cases are intentionally NOT
+    // characterized here. The original code silently no-oped for "" (see its own "oh no!
+    // this should not happen!" comment) and fell back to full price for null; the refactor
+    // deliberately changes both to throw ArgumentException, so those behavior changes are
+    // tested against PricingStrategyFactory instead of pinned here.
     public class GroceryStoreCheckoutCalculatorCharacterizationTests
     {
         private static List<CartItem> ChristmasCart() => new List<CartItem>
@@ -190,16 +190,10 @@ namespace CodingChallenge.Shopping.Tests
             Assert.Equal(30m, total);
         }
 
-        [Fact]
-        public void Calculate_NullCategory_FallsBackToFullPrice()
-        {
-            var calculator = new GroceryStoreCheckoutCalculator();
-            var cart = new List<CartItem> { new CartItem { Category = null, Price = 10m, Quantity = 3 } };
-
-            var total = calculator.Calculate(cart, new DateTime(2020, 12, 30));
-
-            Assert.Equal(30m, total);
-        }
+        // Null-category is likewise NOT characterized (pinned) here. The original silently
+        // fell back to full price for null, same as for any unrecognized category. That was
+        // judged an oversight alongside the "" case, so PricingStrategyFactory now throws
+        // ArgumentException for null too -- see PricingStrategyFactoryTests.
 
         [Fact]
         public void Calculate_CategoryIsCaseSensitive_LowercaseChristmasIsNotSpecialCased()

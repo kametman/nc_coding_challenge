@@ -1,8 +1,8 @@
 using System;
 
-namespace CodingChallenge.Shopping
+namespace CodingChallenge.Shopping.PricingStrategies
 {
-    public class PricingStrategyFactory
+    public class PricingStrategyFactory : IPricingStrategyFactory
     {
         public IPricingStrategy GetStrategy(string category)
         {

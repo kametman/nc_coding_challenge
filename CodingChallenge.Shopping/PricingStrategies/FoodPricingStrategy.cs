@@ -1,6 +1,7 @@
 using System;
+using CodingChallenge.Shopping;
 
-namespace CodingChallenge.Shopping
+namespace CodingChallenge.Shopping.PricingStrategies
 {
     public class FoodPricingStrategy : IPricingStrategy
     {
