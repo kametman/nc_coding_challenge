@@ -60,5 +60,15 @@ namespace CodingChallenge.Shopping.Tests.PricingStrategies
 
             Assert.IsType<DefaultPricingStrategy>(strategy);
         }
+
+        [Fact]
+        public void GetStrategy_LowercaseFood_ReturnsDefaultPricingStrategy()
+        {
+            var factory = new PricingStrategyFactory();
+
+            var strategy = factory.GetStrategy("food");
+
+            Assert.IsType<DefaultPricingStrategy>(strategy);
+        }
     }
 }

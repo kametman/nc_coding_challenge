@@ -240,6 +240,17 @@ namespace CodingChallenge.Shopping.Tests
         }
 
         [Fact]
+        public void Calculate_CategoryIsCaseSensitive_LowercaseFoodIsNotSpecialCased()
+        {
+            var calculator = new GroceryStoreCheckoutCalculator();
+            var cart = new List<CartItem> { new CartItem { Category = "food", Price = 10m, Quantity = 2 } };
+
+            var total = calculator.Calculate(cart, new DateTime(2020, 11, 30, 7, 0, 0));
+
+            Assert.Equal(20m, total);
+        }
+
+        [Fact]
         public void Calculate_EmptyCartList_ReturnsZero()
         {
             var calculator = new GroceryStoreCheckoutCalculator();
