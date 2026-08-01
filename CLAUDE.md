@@ -19,9 +19,9 @@ Original problem statement, from the top-of-file comment in `ShoppingChallenge.c
 - `ShoppingChallenge.cs` moved (`git mv`) into a new project, then split; loose root file removed.
 - New projects (`CodingChallenge.Shopping`, `CodingChallenge.Shopping.Tests`) registered in `CodingChallenge.sln` via `dotnet sln add`.
 - **`IPricingStrategy.CalculatePrice(CartItem item, DateTime checkoutDate)`** — per-item, not per-cart.
-- Strategies: `ChristmasPricingStrategy`, `FoodPricingStrategy`, `DefaultPricingStrategy` (unrecognized categories AND `null`).
-- **Behavior change (intentional):** empty-string category (`Category == ""`) now throws `ArgumentException`, instead of the original's silent no-op (flagged by its own "oh no! this should not happen!" comment). Not characterization-tested against old behavior.
-- **Behavior preserved:** unrecognized category and `null` category both fall back to `DefaultPricingStrategy` (full `Price * Quantity`, no discount) — matches the original's catch-all `else`. `null == ""` is `false` in C#, so these must stay distinct from the empty-string case.
+- Strategies: `ChristmasPricingStrategy`, `FoodPricingStrategy`, `DefaultPricingStrategy` (unrecognized, non-null, non-empty categories only).
+- **Behavior change (intentional):** `PricingStrategyFactory.GetStrategy` throws `ArgumentException` for both the empty-string category (`Category == ""`) and `null` category, instead of the original's silent no-op for `""` (flagged by its own "oh no! this should not happen!" comment) and its catch-all-`else` full-price fallback for `null`. Treating the two as equally invalid — rather than preserving `null`'s old fallback behavior just because the original didn't special-case it — closes what was judged an oversight in the original code. Not characterization-tested against old behavior for either case.
+- **Behavior preserved:** unrecognized-but-non-null-non-empty category still falls back to `DefaultPricingStrategy` (full `Price * Quantity`, no discount) — matches the original's catch-all `else`.
 
 ## Progress log
 
@@ -42,13 +42,13 @@ Original problem statement, from the top-of-file comment in `ShoppingChallenge.c
   - [x] `DefaultPricingStrategy` (+ `IPricingStrategy` interface)
   - [x] `FoodPricingStrategy`
   - [x] `ChristmasPricingStrategy`
-  - [ ] `PricingStrategyFactory` (incl. empty-string → `ArgumentException` test) — **in progress**
-  - [ ] `GroceryStoreCheckoutCalculator` rewritten to delegate (tested with fakes)
+  - [x] `PricingStrategyFactory` (empty-string AND `null` → `ArgumentException`)
+  - [ ] `GroceryStoreCheckoutCalculator` rewritten to delegate (tested with fakes) — **in progress**
 - [ ] **Phase 3 — Wire together & verify parity**: replace `Calculate`'s body; re-run Phase 1 characterization tests unchanged (must pass); delete dead conditional chain; split ported file into `CartItem.cs`/`Program.cs`/`GroceryStoreCheckoutCalculator.cs`; manual `dotnet run` output comparison.
 
 ### Session breaks
 
-Paused after `ChristmasPricingStrategy` completed (red → green, 34/34 tests passing in this project). Resume at `PricingStrategyFactory`.
+Paused after `PricingStrategyFactory` completed (red → green, 40/40 tests passing in this project; null category now throws `ArgumentException` alongside empty-string, per explicit user direction to treat both as invalid). Resume at rewriting `GroceryStoreCheckoutCalculator` to delegate.
 
 ## Verification commands
 
